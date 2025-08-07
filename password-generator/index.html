@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html ng-app="passwordGeneratorApp">
+<head lang="ru">
+    <meta charset="UTF-8">
+    <title>Генератор паролей</title>
+    <link href="../library/bootstrap-3.3.5-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body ng-controller="MainController">
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <h1>Генератор паролей</h1>
+
+            <div class="form-group">
+                <label for="length">Длина пароля: {{options.length}}</label>
+                <input type="range" id="length" class="form-control" min="4" max="64" ng-model="options.length">
+            </div>
+
+            <div class="form-group">
+                <label>Типы символов:</label>
+                <div class="checkbox">
+                    <label><input type="checkbox" ng-model="options.uppercase"> Прописные буквы (A-Z)</label>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox" ng-model="options.lowercase"> Строчные буквы (a-z)</label>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox" ng-model="options.numbers"> Цифры (0-9)</label>
+                </div>
+                <div class="checkbox">
+                    <label><input type="checkbox" ng-model="options.symbols"> Спецсимволы (!@#$%^&*)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="exclude">Исключить символы:</label>
+                <input type="text" id="exclude" class="form-control" ng-model="options.exclude">
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Количество паролей:</label>
+                <input type="number" id="quantity" class="form-control" min="1" max="10" ng-model="options.quantity">
+            </div>
+
+            <button class="btn btn-primary" ng-click="generatePasswords()">Сгенерировать</button>
+
+            <hr>
+
+            <div ng-show="passwords.length > 0">
+                <h3>Сгенерированные пароли:</h3>
+                <ul class="list-group">
+                    <li class="list-group-item" ng-repeat="password in passwords">
+                        <span>{{password}}</span>
+                        <button class="btn btn-default btn-xs pull-right" ng-click="copyToClipboard(password)">
+                            <span class="glyphicon glyphicon-copy"></span> Копировать
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../library/jquery-2.1.4/jquery-2.1.4.min.js"></script>
+<script src="../library/angularjs-1.4.2/angular.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/controller.js"></script>
+
+</body>
+</html>
